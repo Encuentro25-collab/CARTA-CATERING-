@@ -1,0 +1,88 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+export default function CateringMenu() {
+  const [guests, setGuests] = useState(15);
+  const [selected, setSelected] = useState(null);
+
+  const packages = [
+    {
+      name: "Pequeño Encuentro",
+      price: 32,
+      description: "Ideal para pequeños eventos. Incluye chupito, fríos y calientes.",
+      min: 15,
+      includes: ["1 chupito", "3 fríos", "2 calientes"],
+    },
+    {
+      name: "El Encuentro",
+      price: 40,
+      description: "Una experiencia completa con dulce incluido.",
+      min: 15,
+      includes: ["1 chupito", "4 fríos", "2 calientes", "1 dulce"],
+    },
+    {
+      name: "Encuentro Gastronómico",
+      price: 52,
+      description: "Nuestra propuesta más elaborada con opciones premium.",
+      min: 10,
+      includes: ["2 chupitos", "4 fríos", "3 calientes", "1 dulce"],
+    },
+    {
+      name: "Encuentro Arroces",
+      price: 25,
+      description: "Arroces preparados en vivo en casa del cliente.",
+      min: 15,
+      includes: ["Arroces a elegir", "Showcooking en directo"],
+    },
+  ];
+
+  return (
+    <div className="p-6 max-w-5xl mx-auto space-y-8">
+      <header className="text-center space-y-2">
+        <h1 className="text-4xl font-bold">🍽️ Encuentro Catering</h1>
+        <p className="text-lg text-gray-600 italic">El sabor nos une, el encuentro nos transforma</p>
+      </header>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {packages.map((p, i) => (
+          <Card key={i} className="hover:shadow-lg transition cursor-pointer" onClick={() => setSelected(p)}>
+            <CardContent className="p-6 space-y-2">
+              <h2 className="text-2xl font-semibold">{p.name}</h2>
+              <p className="text-gray-600">{p.description}</p>
+              <p className="text-lg font-bold">{p.price}€ / persona</p>
+              <ul className="list-disc list-inside text-gray-700">
+                {p.includes.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
+              <p className="text-sm text-gray-500">Mínimo {p.min} personas</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {selected && (
+        <div className="bg-gray-100 p-6 rounded-2xl shadow-md space-y-4">
+          <h3 className="text-2xl font-bold">Simulador de presupuesto</h3>
+          <p className="text-lg">Has seleccionado: <span className="font-semibold">{selected.name}</span></p>
+
+          <div className="flex items-center gap-4">
+            <label htmlFor="guests">Número de invitados:</label>
+            <input
+              type="number"
+              min={selected.min}
+              value={guests}
+              onChange={(e) => setGuests(Number(e.target.value))}
+              className="border px-2 py-1 rounded w-24"
+            />
+          </div>
+
+          <p className="text-xl">💶 Total estimado: <span className="font-bold">{guests * selected.price}€</span></p>
+
+          <Button className="mt-2">Reservar ahora</Button>
+        </div>
+      )}
+    </div>
+  );
+}
